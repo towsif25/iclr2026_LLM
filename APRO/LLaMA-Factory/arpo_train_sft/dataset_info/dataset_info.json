@@ -1,0 +1,23 @@
+{
+  "alpaca_en_demo": {
+    "file_name": "/home/zxd283/entropy/ARPO/LLaMA-Factory/data/alpaca_en_demo.json"
+  },
+  "OpenThoughts-114k-plan-train-random-10k": {
+    "file_name": "/scratch/pioneer/jobs/job.2746985.pioneer/openthought114k_math_rightplan_train/openthought114k_math_plan_10000.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+        "messages": "conversations",
+        "system": "system"
+    },
+    "num_samples": 10000
+  },
+  "OpenThoughts-114k-noplan-train-random-10k": {
+    "file_name": "/scratch/pioneer/jobs/job.2746985.pioneer/openthought114k_math_rightplan_train/openthought114k_math_noplan_10000.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+        "messages": "conversations",
+        "system": "system"
+    },
+    "num_samples": 10000
+  }
+}

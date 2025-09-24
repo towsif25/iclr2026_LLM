@@ -1,0 +1,37 @@
+### model
+model_name_or_path: /scratch/pioneer/jobs/job.2746985.pioneer/qwen-7b
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+deepspeed: ../examples/deepspeed/ds_z2_config.json  # choices: [ds_z0_config.json, ds_z2_config.json, ds_z3_config.json]
+
+### dataset
+dataset_dir: dataset_info
+# dataset: OpenThoughts-114k-plan-train-random-10k
+dataset: OpenThoughts-114k-noplan-train-random-10k
+template: qwen
+cutoff_len: 16384
+max_samples: 1000000
+overwrite_cache: true
+preprocessing_num_workers: 16
+
+### output
+output_dir: /scratch/pioneer/jobs/job.2746985.pioneer/qwen2.5_7b_math_sft_full_3_10k_noplan_fom_train/checkpoints/qwen2.5_7b_math_sft_full_3_10k_noplan_fom_train
+logging_steps: 10 
+save_steps: 400
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+# resume_from_checkpoint: None
